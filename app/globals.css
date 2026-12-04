@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
+  body { @apply bg-canvas font-sans text-slate-100 antialiased; margin:0; }
+  ::selection { background:#a7f3d0; color:#101419; }
+  :focus-visible { outline:2px solid #a7f3d0; outline-offset:4px; }
+}
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[112rem] px-5 sm:px-8 lg:px-[clamp(2rem,4vw,5rem)]; }
+  .eyebrow { @apply font-mono text-xs font-medium uppercase tracking-wider text-muted; }
+  .tag { @apply rounded-md border border-line bg-canvas/70 px-2.5 py-1.5 font-mono text-xs leading-5 text-slate-300; }
+  .primary-btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-emerald-100; }
+  .secondary-btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-line bg-panel px-5 py-3 text-sm font-medium text-slate-200 transition hover:border-accent hover:text-accent; }
+  .site-header { position:sticky; top:0; z-index:20; }
+  .hero { background-image: radial-gradient(ellipse at 77% 12%, #18372d55, transparent 52%), linear-gradient(#26323d40 1px, transparent 1px), linear-gradient(90deg,#26323d40 1px,transparent 1px); background-size: auto, 48px 48px, 48px 48px; }
+  .diagram { background-image: radial-gradient(#3a495a80 0.65px,transparent 0.65px); background-size: 12px 12px; }
+  .contact-panel { background-image: radial-gradient(ellipse at top right,#21483966,transparent 65%); }
+  .skip-link { position:fixed; top:8px; left:8px; z-index:100; transform:translateY(-160%); @apply rounded bg-accent px-4 py-2 font-semibold text-ink; }
+  .skip-link:focus { transform:translateY(0); }
+}
+@screen sm { html { scroll-padding-top: 5rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; animation-duration:0.01ms !important; transition-duration:0.01ms !important; } }
