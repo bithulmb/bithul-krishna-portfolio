@@ -1,50 +1,60 @@
-# Bithul Krishna — Engineering Portfolio
+# Bithul Krishna M B — Engineering Portfolio
 
-A dark, backend-first personal portfolio built with Next.js App Router, React and Tailwind CSS. It features three professional projects, a dedicated AI Tutor case study and a downloadable one-page résumé. The interface is responsive, keyboard accessible and respects reduced-motion preferences. Local development requires no environment variables or third-party runtime services.
+Personal engineering portfolio built with Next.js (App Router), React, and Tailwind CSS. Designed with a dark-first, responsive layout, keyboard accessibility, and reduced-motion support—requiring no environment variables or external services for local development.
 
-## Candidate positioning
+> **Live Site:** _Add your deployed URL here once published (e.g. `https://bithulmb.vercel.app`)_
 
-- **Primary role:** Software Engineer, specialising in backend engineering and applied AI.
-- **Seniority:** Junior professional software engineer with experience across several production-oriented systems. The breadth of work is relevant to early mid-level opportunities, but the resume documents just over one year of professional software experience; prior chemical engineering experience is separate.
-- **Key strengths:** Python APIs, asynchronous processing, LLM integration, real-time voice, payment workflows, secure financial integrations and cross-platform delivery.
-- **Reasoning:** The strongest evidence is building and integrating application systems rather than training ML models or conducting data-science research. The portfolio therefore leads with architecture, application capabilities and integration decisions rather than model benchmarks or unsupported scale claims.
+## Highlights
 
-## Local setup
+- **Featured Work:** Architecture overviews and engineering breakdowns for three production-oriented systems (AI Tutor for PTE & IELTS, Local LLM Financial Assistant, and Wealth Management Platform).
+- **Dedicated Case Study:** Shareable deep dive into the AI Tutor platform at `/work/ai-tutor`.
+- **Experience, Skills & Résumé:** Career timeline, technical stack, and a downloadable PDF résumé (`/bithul-krishna-resume.pdf`).
+- **Performance & Accessibility:** Static/server-rendered pages, semantic HTML, keyboard navigation, `prefers-reduced-motion` support, and dynamic Open Graph metadata.
 
-Requirements: Node.js 20.9 or later (a supported LTS version is recommended), npm, and an internet connection for dependency installation.
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **UI:** React 19, Tailwind CSS 3
+- **Language:** JavaScript (ES modules)
+
+## Local Setup
+
+Requires **Node.js 20.9+** and **npm**.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-For a local production-mode check:
+### Production Build Check
 
 ```bash
 npm run build
 npm run start
 ```
 
-Keep `package-lock.json` in the repository for reproducible installations.
+> **Note:** If Turbopack cannot bind a local worker port in a restricted environment, run `npm run build -- --webpack`.
 
-## Deployment URL
+## Deployment
 
-Set `NEXT_PUBLIC_SITE_URL` to the public origin of the site, such as `https://portfolio.example.com`, when building for production. The site uses it for canonical URLs and absolute social preview image URLs. On Vercel, it falls back to `VERCEL_PROJECT_PRODUCTION_URL` when available.
+1. Deploy to [Vercel](https://vercel.com) or any Node.js hosting provider.
+2. Set `NEXT_PUBLIC_SITE_URL` to your production origin (for example, `https://your-domain.com`) so canonical URLs and Open Graph image URLs resolve properly. On Vercel, `VERCEL_PROJECT_PRODUCTION_URL` is used as a fallback when available.
 
-## Project structure
+## Project Structure
 
 ```text
 bithul-krishna-portfolio/
 ├── app/
-│   ├── globals.css       # Design tokens, shared styles and reduced-motion rules
-│   ├── icon.svg          # Personal monogram favicon
-│   ├── opengraph-image.js # Branded social preview image
-│   ├── layout.jsx        # Metadata, document and viewport configuration
-│   ├── page.jsx          # Portfolio page composition
-│   ├── site-metadata.js  # Shared page metadata and deployment URL
-│   └── work/ai-tutor/    # Shareable AI Tutor case study
+│   ├── work/ai-tutor/
+│   │   └── page.jsx       # Dedicated AI Tutor case study
+│   ├── globals.css        # Design tokens, shared styles, reduced-motion rules
+│   ├── icon.svg           # Personal monogram favicon
+│   ├── layout.jsx         # Root layout, metadata, and viewport config
+│   ├── opengraph-image.js # Dynamic Open Graph social preview image
+│   ├── page.jsx           # Main portfolio page
+│   └── site-metadata.js   # Shared metadata and site URL helpers
 ├── components/
 │   ├── About.jsx
 │   ├── Contact.jsx
@@ -57,31 +67,28 @@ bithul-krishna-portfolio/
 │   ├── Section.jsx
 │   └── Skills.jsx
 ├── data/
-│   └── portfolio.js      # Profile, projects, career, skills and milestones
+│   └── portfolio.js       # Profile, projects, career, skills, and links
 ├── public/
 │   └── bithul-krishna-resume.pdf
 ├── .gitignore
+├── AGENTS.md
 ├── jsconfig.json
 ├── next.config.js
 ├── package.json
+├── package-lock.json
 ├── postcss.config.js
 ├── tailwind.config.js
 └── README.md
 ```
 
-## Customisation
+## Customization
 
-Update `data/portfolio.js` for contact details, case-study contributions, career dates, skills and achievements. Replace `public/bithul-krishna-resume.pdf` when publishing a revised résumé. The hero and individual section headings are in their components. Adjust colours in `tailwind.config.js` and shared effects in `app/globals.css`.
+- **Content:** Edit [`data/portfolio.js`](data/portfolio.js) to update profile info, projects, career timeline, skills, and links.
+- **Résumé:** Replace [`public/bithul-krishna-resume.pdf`](public/bithul-krishna-resume.pdf) when publishing an updated résumé.
+- **Styling:** Adjust theme tokens in [`tailwind.config.js`](tailwind.config.js) and global styles in [`app/globals.css`](app/globals.css).
 
-## Content sources and editorial decisions
+## Contact
 
-- Resume: `Bithul_Krishna_Resume_30-10.pdf`, both pages, supplied with the project.
-- LinkedIn: [Bithul Krishna M B](https://www.linkedin.com/in/bithulmb/), indexed [public profile](https://in.linkedin.com/in/bithulmb) retrieved on 4 December 2026. The separate LinkedIn PDF was not attached, and the canonical URL was not directly accessible. The indexed profile supplied the self-reported LeetCode milestones; these are historical milestones, not live counts.
-- The three resume projects are the featured work. System sketches illustrate documented components and are not verified production topology. No confidential infrastructure, client source code, invented project links, or speculative business outcomes are included.
-- Counts of three client platforms, two inference paths and two API providers come from documented project scope. No unsupported percentages, latency, user counts or revenue metrics were invented. Add measured results only when verified and cleared for public disclosure.
-- Public contact uses the résumé email and professional profile links. The downloadable résumé was prepared from the portfolio content and excludes the private phone number. Verify the details before publishing.
-- The portfolio is intentionally dark by default, with no theme switcher, and uses a static, server-rendered layout instead of adding unnecessary runtime dependencies. The contact CTA opens the visitor’s email application; it does not submit a server-side form.
-
-## Local verification
-
-Run the production-mode checks above before publishing. In environments where Turbopack is unable to bind its local worker port, `npm run build -- --webpack` is an alternative build command.
+- **Email:** [bithulmb07@gmail.com](mailto:bithulmb07@gmail.com)
+- **GitHub:** [github.com/bithulmb](https://github.com/bithulmb)
+- **LinkedIn:** [linkedin.com/in/bithulmb](https://www.linkedin.com/in/bithulmb/)
