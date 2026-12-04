@@ -24,9 +24,6 @@ export default function AiTutorCaseStudy() {
               <p className="eyebrow mb-3 mt-5">{aiTutor.category}</p>
               <h1 id="case-title" className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">{aiTutor.title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{aiTutor.description}</p>
-              <p className="mt-5 text-sm text-muted">
-                <span className="font-semibold text-accent">{aiTutor.proof}</span> · {aiTutor.proofDetail}
-              </p>
             </div>
           </header>
 
@@ -49,6 +46,8 @@ export default function AiTutorCaseStudy() {
                 <h2 id="design-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">How voice and billing fit together</h2>
                 <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aiTutor.challenge}</p>
                 <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aiTutor.decision}</p>
+                <h3 className="mt-6 text-base font-semibold">How mobile refunds reach the backend</h3>
+                <p className="mt-2 max-w-2xl text-base leading-7 text-muted">{aiTutor.refundFlow}</p>
                 <h3 className="mt-6 text-sm font-semibold">Technology stack</h3>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {aiTutor.stack.map(skill => <li key={skill} className="tag">{skill}</li>)}

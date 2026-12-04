@@ -6,6 +6,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="border-t border-line py-10 sm:py-14 lg:py-16">
       <div className="contact-panel rounded-xl border border-line bg-panel p-6 sm:p-10">
         <h2 id="contact-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Get in touch</h2>
+        <p className="mt-3 max-w-prose text-base leading-7 text-muted">Reach out about Python backend or applied AI work.</p>
         <a href={`mailto:${profile.email}`} className="mt-3 inline-block break-all text-base text-muted underline underline-offset-4 hover:text-accent">
           {profile.email}
         </a>

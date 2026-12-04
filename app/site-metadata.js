@@ -9,7 +9,7 @@ export const socialImage = {
   url: '/opengraph-image',
   width: 1200,
   height: 630,
-  alt: `${profile.name}, Software Engineer in Backend and Applied AI`,
+  alt: `${profile.name}, ${profile.headline} · ${profile.focus}`,
   type: 'image/png',
 };
 

@@ -9,8 +9,8 @@ import {profile} from '@/data/portfolio';
 import {pageMetadata} from './site-metadata';
 
 export const metadata = pageMetadata({
-  title: `${profile.name} | Software Engineer, Backend & Applied AI`,
-  description: 'Bithul Krishna M B builds Python backends for real-time voice, web and mobile payments, and privacy-aware financial tools.',
+  title: `${profile.name} | ${profile.headline} · ${profile.focus}`,
+  description: 'Bithul Krishna M B builds Django and FastAPI services for real-time AI voice, web and mobile billing, and secure financial data integrations.',
   path: '/',
 });
 

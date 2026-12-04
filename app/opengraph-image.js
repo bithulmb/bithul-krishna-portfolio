@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
       </div>
       <div style={{display: 'flex', flexDirection: 'column'}}>
         <div style={{fontSize: 88, fontWeight: 700, letterSpacing: -4}}>{profile.name}</div>
-        <div style={{marginTop: 8, color: '#a7f3d0', fontSize: 48, letterSpacing: -1.5}}>Backend Engineering &amp; Applied AI</div>
+        <div style={{marginTop: 8, color: '#a7f3d0', fontSize: 48, letterSpacing: -1.5}}>{`${profile.headline} · ${profile.focus}`}</div>
       </div>
       <div style={{display: 'flex', borderTop: '2px solid #29333e', paddingTop: 23, color: '#a5b2c1', fontSize: 26}}>
         Python  ·  Real-time voice  ·  Payments  ·  Financial APIs
