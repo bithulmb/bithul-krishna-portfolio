@@ -12,18 +12,17 @@ export default function Header({home = false}) {
   const homePath = home ? '' : '/';
 
   return (
-    <header className="site-header border-b border-line bg-canvas/95 backdrop-blur-md">
-      <div className="shell flex flex-wrap items-center justify-between gap-x-6 gap-y-1 pt-3 sm:py-3">
-        <a href={home ? '#top' : '/'} aria-label={`${profile.name}, home`} className="flex min-h-10 items-center gap-2.5 text-sm font-semibold">
-          <span aria-hidden="true" className="grid h-8 w-8 place-items-center rounded-lg border border-accent/40 bg-accent/10 font-mono text-accent">bk.</span>
-          <span>Bithul Krishna<span className="text-accent">.</span></span>
+    <header className="site-header border-b-[1.5px] border-ink bg-paper/95 backdrop-blur-sm">
+      <div className="shell flex flex-wrap items-center justify-between gap-x-8 gap-y-0 py-1.5 sm:py-3">
+        <a href={home ? '#top' : '/'} aria-label={`${profile.name}, home`} className="semi-wide inline-flex min-h-11 items-center rounded-sm font-display text-[1.0625rem] font-semibold">
+          Bithul Krishna
         </a>
-        <nav aria-label="Main navigation" className="flex w-full flex-wrap items-center justify-between gap-x-1 text-xs sm:w-auto sm:gap-x-4 sm:text-sm">
+        <nav aria-label="Main navigation" className="-mx-2 flex w-full flex-wrap items-center justify-between text-[0.875rem] sm:mx-0 sm:w-auto sm:justify-end sm:gap-x-1 sm:text-[0.9375rem]">
           {links.map(([label, href]) => (
             <a
               key={href}
               href={`${homePath}${href}`}
-              className={`inline-flex min-h-10 items-center rounded-md px-0.5 transition hover:text-accent min-[360px]:px-1 ${href === '#contact' ? 'font-semibold text-accent sm:border sm:border-line sm:px-3' : 'text-muted'}`}
+              className={`inline-flex min-h-11 items-center rounded-sm px-2 underline-offset-[6px] decoration-[1.5px] transition-colors hover:text-signal hover:underline sm:px-3 ${href === '#contact' ? 'font-semibold text-signal' : 'text-ink'}`}
             >
               {label}
             </a>
