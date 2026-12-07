@@ -1,6 +1,7 @@
+import Link from 'next/link';
+import FlowSheet from '@/components/FlowSheet';
 import Header from '@/components/Header';
 import Icon from '@/components/Icon';
-import ProjectArchitecture from '@/components/ProjectArchitecture';
 import {aiTutor, profile} from '@/data/portfolio';
 import {pageMetadata} from '../../site-metadata';
 
@@ -10,58 +11,72 @@ export const metadata = pageMetadata({
   path: aiTutor.href,
 });
 
+function Block({id, title, children}) {
+  return (
+    <section aria-labelledby={id} className="grid gap-x-12 gap-y-3 border-t-[1.5px] border-ink first:border-t-0 py-8 sm:py-10 md:grid-cols-[13rem_minmax(0,1fr)]">
+      <h2 id={id} className="semi-wide text-[1.25rem] font-semibold leading-snug">{title}</h2>
+      <div className="max-w-measure text-[1.0625rem] leading-7">{children}</div>
+    </section>
+  );
+}
+
 export default function AiTutorCaseStudy() {
+  const [domain, focus] = aiTutor.category.split(' · ');
+
   return (
     <>
       <Header />
       <main id="main" tabIndex={-1}>
         <article aria-labelledby="case-title">
-          <header className="hero border-b border-line py-8 sm:py-12">
-            <div className="shell">
-              <a href="/#work" className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-medium text-accent hover:underline">
-                <Icon name="arrow" className="h-4 w-4 rotate-180" /> All projects
-              </a>
-              <p className="eyebrow mb-3 mt-5">{aiTutor.category}</p>
-              <h1 id="case-title" className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">{aiTutor.title}</h1>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-muted sm:text-lg">{aiTutor.description}</p>
+          <header className="border-b-[1.5px] border-ink">
+            <div className="shell grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:py-16">
+              <div>
+                <Link href="/#work" className="inline-flex min-h-11 items-center gap-2 rounded-sm text-[0.9375rem] font-semibold text-signal hover:underline">
+                  <Icon name="arrow" className="h-4 w-4 rotate-180" /> All projects
+                </Link>
+                <h1 id="case-title" className="wide mt-6 text-[clamp(2.2rem,4.8vw,4rem)] font-[650] leading-[1.04] tracking-[-0.025em]">{aiTutor.title}</h1>
+                <p className="mt-5 max-w-[52ch] text-[1.0625rem] leading-7 text-muted sm:text-lg sm:leading-8">{aiTutor.description}</p>
+                <dl className="mt-8 grid max-w-md grid-cols-2 border-t-[1.5px] border-ink pt-3 text-[0.9375rem]">
+                  <div><dt className="field-label">Domain</dt><dd className="font-semibold">{domain}</dd></div>
+                  <div><dt className="field-label">Focus</dt><dd className="font-semibold">{focus}</dd></div>
+                </dl>
+              </div>
+              <FlowSheet id="case-flow" title={`${aiTutor.title}: simplified system flow`} description={aiTutor.decision} />
             </div>
           </header>
 
-          <div className="shell py-8 sm:py-12">
-            <div className="grid gap-4 md:grid-cols-[1.4fr_1fr]">
-              <section aria-labelledby="contribution-title" className="rounded-xl border border-line bg-panel p-5 sm:p-6">
-                <h2 id="contribution-title" className="text-xl font-semibold">My contribution</h2>
-                <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7 text-muted">
-                  {aiTutor.contribution.map(contribution => <li key={contribution}>{contribution}</li>)}
-                </ul>
-              </section>
-              <section aria-labelledby="outcome-title" className="rounded-xl border border-accent/30 bg-panel p-5 sm:p-6">
-                <h2 id="outcome-title" className="text-xl font-semibold">What shipped</h2>
-                <p className="mt-3 text-base leading-7 text-muted">{aiTutor.outcome}</p>
-              </section>
-            </div>
-
-            <section aria-labelledby="design-title" className="mt-10 grid items-start gap-6 border-t border-line pt-8 md:grid-cols-[1.4fr_1fr] sm:mt-12 sm:pt-10">
-              <div>
-                <h2 id="design-title" className="text-2xl font-semibold tracking-tight sm:text-3xl">How voice and billing fit together</h2>
-                <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aiTutor.challenge}</p>
-                <p className="mt-3 max-w-2xl text-base leading-7 text-muted">{aiTutor.decision}</p>
-                <h3 className="mt-6 text-base font-semibold">How mobile refunds reach the backend</h3>
-                <p className="mt-2 max-w-2xl text-base leading-7 text-muted">{aiTutor.refundFlow}</p>
-                <h3 className="mt-6 text-sm font-semibold">Technology stack</h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {aiTutor.stack.map(skill => <li key={skill} className="tag">{skill}</li>)}
-                </ul>
-              </div>
-              <ProjectArchitecture project={aiTutor} />
-            </section>
+          <div className="shell py-4 sm:py-8">
+            <Block id="challenge-title" title="The problem">
+              <p>{aiTutor.challenge}</p>
+            </Block>
+            <Block id="contribution-title" title="My contribution">
+              <ul className="space-y-3">
+                {aiTutor.contribution.map(item => (
+                  <li key={item} className="relative pl-5 before:absolute before:left-0 before:top-[0.8em] before:h-[1.5px] before:w-2.5 before:bg-ink">{item}</li>
+                ))}
+              </ul>
+            </Block>
+            <Block id="design-title" title="How voice and billing fit together">
+              <p>{aiTutor.decision}</p>
+            </Block>
+            <Block id="refund-title" title="How mobile refunds reach the backend">
+              <p>{aiTutor.refundFlow}</p>
+            </Block>
+            <Block id="outcome-title" title="What shipped">
+              <p className="border-l-2 border-signal pl-4 font-medium">{aiTutor.outcome}</p>
+            </Block>
+            <Block id="stack-title" title="Technology stack">
+              <ul className="flex flex-wrap gap-1.5">
+                {aiTutor.stack.map(skill => <li key={skill} className="tag">{skill}</li>)}
+              </ul>
+            </Block>
           </div>
         </article>
       </main>
-      <footer className="border-t border-line">
+      <footer className="border-t-[1.5px] border-ink">
         <div className="shell flex flex-wrap gap-3 py-6">
-          <a href="/#work" className="secondary-btn"><Icon name="arrow" className="h-4 w-4 rotate-180" /> All projects</a>
-          <a href="/#contact" className="secondary-btn"><Icon name="mail" className="h-4 w-4" /> Get in touch</a>
+          <Link href="/#work" className="btn-secondary"><Icon name="arrow" className="h-4 w-4 rotate-180" /> All projects</Link>
+          <Link href="/#contact" className="btn-primary"><Icon name="mail" className="h-4 w-4" /> Get in touch</Link>
         </div>
       </footer>
     </>

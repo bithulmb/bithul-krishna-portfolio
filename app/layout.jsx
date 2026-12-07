@@ -1,6 +1,11 @@
+import {Archivo, JetBrains_Mono, Public_Sans} from 'next/font/google';
 import './globals.css';
 import {profile} from '@/data/portfolio';
 import {siteUrl} from './site-metadata';
+
+const archivo = Archivo({subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap'});
+const publicSans = Public_Sans({subsets: ['latin'], variable: '--font-public-sans', display: 'swap'});
+const jetbrains = JetBrains_Mono({subsets: ['latin'], variable: '--font-jetbrains', display: 'swap'});
 
 export const metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
@@ -12,13 +17,13 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0b0e12',
-  colorScheme: 'dark',
+  themeColor: '#E8EDEA',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({children}) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`${archivo.variable} ${publicSans.variable} ${jetbrains.variable}`}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {children}

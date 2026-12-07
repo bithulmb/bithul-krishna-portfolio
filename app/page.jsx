@@ -28,10 +28,10 @@ export default function Home() {
           <Contact />
         </div>
       </main>
-      <footer className="border-t border-line">
-        <div className="shell flex flex-wrap items-center justify-between gap-3 py-5 text-sm text-muted">
+      <footer className="border-t-[1.5px] border-ink">
+        <div className="shell flex flex-wrap items-center justify-between gap-3 py-4 text-[0.875rem] text-muted">
           <p>© {profile.name}</p>
-          <a href="#top" className="rounded py-2 hover:text-accent">Back to top ↑</a>
+          <a href="#top" className="inline-flex min-h-11 items-center rounded-sm hover:text-signal">Back to top</a>
         </div>
       </footer>
     </>

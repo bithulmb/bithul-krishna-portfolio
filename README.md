@@ -1,6 +1,6 @@
 # Bithul Krishna M B — Engineering Portfolio
 
-Personal engineering portfolio built with Next.js (App Router), React, and Tailwind CSS. Designed with a dark-first, responsive layout, keyboard accessibility, and reduced-motion support—requiring no environment variables or external services for local development.
+Personal engineering portfolio built with Next.js (App Router), React, and Tailwind CSS. Designed as a light "process flow sheet": engineering-drawing layouts, a responsive grid, keyboard accessibility, and reduced-motion support—requiring no environment variables or external services for local development.
 
 > **Live Site:** _Add your deployed URL here once published (e.g. `https://bithulmb.vercel.app`)_
 
@@ -50,7 +50,7 @@ bithul-krishna-portfolio/
 │   ├── work/ai-tutor/
 │   │   └── page.jsx       # Dedicated AI Tutor case study
 │   ├── globals.css        # Design tokens, shared styles, reduced-motion rules
-│   ├── icon.svg           # Personal monogram favicon
+│   ├── icon.svg           # Flow-sheet favicon
 │   ├── layout.jsx         # Root layout, metadata, and viewport config
 │   ├── opengraph-image.js # Dynamic Open Graph social preview image
 │   ├── page.jsx           # Main portfolio page
@@ -59,6 +59,7 @@ bithul-krishna-portfolio/
 │   ├── About.jsx
 │   ├── Contact.jsx
 │   ├── Experience.jsx
+│   ├── FlowSheet.jsx      # Hero/case-study AI Tutor system diagram (SVG)
 │   ├── Header.jsx
 │   ├── Hero.jsx
 │   ├── Icon.jsx
@@ -83,9 +84,9 @@ bithul-krishna-portfolio/
 
 ## Customization
 
-- **Content:** Edit [`data/portfolio.js`](data/portfolio.js) to update profile info, projects, career timeline, skills, and links.
+- **Content:** Edit [`data/portfolio.js`](data/portfolio.js) to update profile info, projects, career timeline, skills, and links. Two exceptions live in components: the hero lead line in [`components/Hero.jsx`](components/Hero.jsx) (repeated in [`app/opengraph-image.js`](app/opengraph-image.js)), and the AI Tutor diagram's boxes and labels in [`components/FlowSheet.jsx`](components/FlowSheet.jsx).
 - **Résumé:** Replace [`public/bithul-krishna-resume.pdf`](public/bithul-krishna-resume.pdf) when publishing an updated résumé.
-- **Styling:** Adjust theme tokens in [`tailwind.config.js`](tailwind.config.js) and global styles in [`app/globals.css`](app/globals.css).
+- **Styling:** Adjust theme tokens in [`tailwind.config.js`](tailwind.config.js) and global styles in [`app/globals.css`](app/globals.css). The same hex values are repeated where Tailwind classes can't reach (SVG attributes in `FlowSheet.jsx`, the Open Graph image, and the selection/focus colours in `globals.css`), so update those too when changing the palette.
 
 ## Contact
 
