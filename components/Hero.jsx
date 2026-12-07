@@ -25,6 +25,7 @@ export default function Hero() {
         </div>
 
         <FlowSheet
+          id="hero-flow"
           title={`${aiTutor.title}: simplified system flow`}
           description={aiTutor.decision}
         />

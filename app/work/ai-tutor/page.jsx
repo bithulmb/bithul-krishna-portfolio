@@ -41,7 +41,7 @@ export default function AiTutorCaseStudy() {
                   <div><dt className="field-label">Focus</dt><dd className="font-semibold">{focus}</dd></div>
                 </dl>
               </div>
-              <FlowSheet title={`${aiTutor.title}: simplified system flow`} description={aiTutor.decision} />
+              <FlowSheet id="case-flow" title={`${aiTutor.title}: simplified system flow`} description={aiTutor.decision} />
             </div>
           </header>
 

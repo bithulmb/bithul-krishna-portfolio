@@ -17,7 +17,7 @@ const nodes = [
 
 // d: path, arrow: [x, y, direction], label: [x, y, text]
 const lines = [
-  {d: 'M118 84 V160', arrow: [118, 168, 'down'], label: [126, 128, 'HTTPS'], delay: 150},
+  {d: 'M118 84 V160', arrow: [118, 168, 'down'], delay: 150},
   {d: 'M220 50 H252', arrow: [260, 50, 'right'], delay: 350},
   {d: 'M200 84 V122 H322 V160', arrow: [322, 168, 'down'], label: [208, 114, 'audio over WebSocket'], signal: true, delay: 550},
   {d: 'M90 236 V300', arrow: [90, 308, 'down'], label: [98, 276, 'tasks'], delay: 900},
@@ -82,13 +82,15 @@ const legend = [
   ['dashed', 'Store webhook'],
 ];
 
-export default function FlowSheet({title, description}) {
+export default function FlowSheet({id, title, description}) {
+  const titleId = `${id}-title`;
+  const descId = `${id}-desc`;
   return (
     <figure className="sheet">
       <div className="px-3 pb-2 pt-3 sm:px-5 sm:pt-5">
-        <svg viewBox="0 0 400 392" role="img" aria-labelledby="flow-title flow-desc" className="h-auto w-full">
-          <title id="flow-title">{title}</title>
-          <desc id="flow-desc">{description}</desc>
+        <svg viewBox="0 0 400 392" role="img" aria-labelledby={titleId} aria-describedby={descId} className="h-auto w-full">
+          <title id={titleId}>{title}</title>
+          <desc id={descId}>{description}</desc>
           {lines.map(line => <Line key={line.d} {...line} />)}
           {nodes.map(node => <Node key={node.title} {...node} />)}
         </svg>
